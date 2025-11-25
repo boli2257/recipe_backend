@@ -23,9 +23,10 @@ app.post('/api/uploadImage', async (req,res)=>{
         res.status(500).json({serverMsg:"Upload failed!"})
     }
 })
-app.post('/api/deleteImgage',async (req,res)=>{
+app.post('/api/deleteImage',async (req,res)=>{
     try {
         const {public_id}=req.body
+
         console.log("Public_id kliens oldalról: "+public_id);
         const deleteresponse = await cloudinary.uploader.destroy(public_id)
         if(deleteresponse.result=='ok') response.json({serverMsg:"Image deleted successfully!"})
@@ -36,5 +37,5 @@ app.post('/api/deleteImgage',async (req,res)=>{
     }
 })
 
-const port = process.env.PORT || 5000
+const port = process.env.PORT || 5050
 app.listen(port,()=>console.log(`Server listening on port:${port}`))
