@@ -1,4 +1,4 @@
-import express, { response } from 'express'
+import express from 'express'
 import cors from 'cors'
 import dotenv from "dotenv"
 import cloudinary from './cloudinaryConfig.js'
@@ -29,8 +29,8 @@ app.post('/api/deleteImage',async (req,res)=>{
 
         console.log("Public_id kliens oldalról: "+public_id);
         const deleteresponse = await cloudinary.uploader.destroy(public_id)
-        if(deleteresponse.result=='ok') response.json({serverMsg:"Image deleted successfully!"})
-        else response.status(404).json({serverMsg:"Imgae not found or already deleted!"})
+        if(deleteresponse.result=='ok') res.json({serverMsg:"Image deleted successfully!"})
+        else res.status(404).json({serverMsg:"Imgae not found or already deleted!"})
         } catch (error) {
         console.log(error);
         res.status(500).json({serverMsg:"Delete failed!"})
